@@ -3400,8 +3400,10 @@ const journeyModes = item.type === "direct"
       getTransportLabel(item.data2, item.t2)
     ];
 
-const modeBadges = [...new Set(journeyModes)]
-  .map(mode => `<span class="journey-mode-badge">${esc(mode)}</span>`)
+const modeBadges = journeyModes
+  .map((mode, index) =>
+    `<span class="journey-mode-badge">${esc(mode)}</span>`
+  )
   .join("");
   const summary = `
     <div class="journey-summary">
