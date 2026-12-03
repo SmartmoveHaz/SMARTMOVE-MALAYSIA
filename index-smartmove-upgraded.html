@@ -2950,8 +2950,22 @@ function getTransportMode(data, trip){
   }
 
   if(data.name === "KTMB"){
-    return "ktm";
+  const route = data.routeById.get(trip?.route_id);
+
+  if(!route) return "ktm";
+
+  const ktmbRouteText = norm(
+    (route.route_short_name || "") + " " +
+    (route.route_long_name || "") + " " +
+    (route.route_desc || "")
+  );
+
+  if(/\bets\b|intercity|ekspres/.test(ktmbRouteText)){
+    return "ets";
   }
+
+  return "ktm";
+}
 
   if(data.name !== "Rapid Rail KL"){
     return null;
@@ -3019,6 +3033,7 @@ function getTransportLabel(data, trip) {
   if (mode === "lrt") return "LRT";
   if (mode === "mrt") return "MRT";
   if (mode === "monorail") return "Monorel";
+  if (mode === "ets") return "ETS";
   if (mode === "bus") {
     return data.name === "MRT Feeder"
       ? "MRT FEEDER"
