@@ -4022,7 +4022,7 @@ function sortJourneyResults(list = lastSearchResults){
       : a.boarding.departure_time || a.boarding.arrival_time;
 
     const bTime = b.type === "direct"
-      ? b.a.departure_time
+      ? (b.a.departure_time || b.a.arrival_time)
       : b.boarding.departure_time || b.boarding.arrival_time;
 
     return (timeToMinutes(aTime) ?? 99999) -
