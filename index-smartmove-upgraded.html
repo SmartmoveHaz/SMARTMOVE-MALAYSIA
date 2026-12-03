@@ -4018,7 +4018,7 @@ function sortJourneyResults(list = lastSearchResults){
     }
 
     const aTime = a.type === "direct"
-      ? a.a.departure_time
+      ? (a.a.departure_time || a.a.arrival_time)
       : a.boarding.departure_time || a.boarding.arrival_time;
 
     const bTime = b.type === "direct"
