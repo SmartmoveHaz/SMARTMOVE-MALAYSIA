@@ -4057,6 +4057,8 @@ document.querySelectorAll(".transport-option").forEach(button => {
 
 document.getElementById("routeSort").addEventListener("change", () => {
 
+  if (lastSearchResults === null) return;
+
   sortJourneyResults();
   renderSearchResults();
 
