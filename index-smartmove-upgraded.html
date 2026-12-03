@@ -616,7 +616,21 @@ header {
   border-radius: 18px;
   box-shadow: 0 12px 30px rgba(8, 43, 58, 0.18);
 }
+/* ANIMASI MENU PREMIUM */
+.header-menu[open] .header-menu-content {
+  animation: menuFadeIn 0.2s ease-out;
+}
 
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .header-menu-content button {
   display: block;
   width: 100%;
