@@ -3393,7 +3393,16 @@ function showResult(item,index){
     : item.finalStop.arrival_time || item.finalStop.departure_time || "-";
 
   const duration = getJourneyDuration(item);
+const journeyModes = item.type === "direct"
+  ? [getTransportLabel(item.data, item.trip)]
+  : [
+      getTransportLabel(item.data, item.t1),
+      getTransportLabel(item.data2, item.t2)
+    ];
 
+const modeBadges = [...new Set(journeyModes)]
+  .map(mode => `<span class="journey-mode-badge">${esc(mode)}</span>`)
+  .join("");
   const summary = `
     <div class="journey-summary">
       <div class="journey-time-row">
@@ -3408,9 +3417,13 @@ function showResult(item,index){
         </div>
       </div>
       <div class="journey-summary-meta">
-        <span>${duration} minit</span>
-        <span>${item.type === "direct" ? "Laluan terus" : "1 pertukaran"}</span>
-      </div>
+  <span>${duration} minit</span>
+  <span>${item.type === "direct" ? "Laluan terus" : "1 pertukaran"}</span>
+</div>
+
+<div class="journey-mode-list">
+  ${modeBadges}
+</div>
     </div>
   `;
 
