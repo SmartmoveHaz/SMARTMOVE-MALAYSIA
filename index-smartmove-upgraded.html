@@ -1048,10 +1048,24 @@ label[for="time"] {
 }
 
 .journey-time-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 6px;
   color: #087F78;
   font-size: 16px;
   font-weight: 700;
   padding: 0 4px;
+}
+
+.journey-time-line::before,
+.journey-time-line::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: #087F78;
+  border-radius: 10px;
 }
 
 .journey-summary-meta {
