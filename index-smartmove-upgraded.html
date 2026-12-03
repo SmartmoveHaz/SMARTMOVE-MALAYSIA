@@ -3315,11 +3315,16 @@ for (const data of allData) {
         const midName = norm(firstMidStop.stop_name);
         if(!midName) continue;
 
-        const arrival = timeToMinutes(
-          mid.arrival_time || mid.departure_time
-        );
+        let arrival = timeToMinutes(
+  mid.arrival_time || mid.departure_time
+);
 
-        if(arrival === null) continue;
+if(arrival === null) continue;
+
+// Selaraskan masa jika perjalanan pertama melintasi tengah malam
+if(departure !== null && arrival < departure){
+  arrival += 1440;
+}
 
         for (const match of (transferStopsByName.get(midName) || [])) {
 
