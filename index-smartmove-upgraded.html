@@ -3845,7 +3845,11 @@ if(!window.L){
     row.stop_id === endStop.stop_id
   );
 
-  if(startIndex < 0 || endIndex < 0) return;
+  if(startIndex < 0 || endIndex < 0){
+  mapElement.textContent =
+    "Maklumat laluan pertukaran tidak tersedia.";
+  return;
+}
 
   const points = rows
     .slice(startIndex,endIndex+1)
