@@ -3773,7 +3773,7 @@ function renderRouteMap(item,index){
   }
 
   const map = L.map(mapElement);
-
+mapElement._smartmoveMap = map;
   L.tileLayer(
     "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
     {
