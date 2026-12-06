@@ -3853,16 +3853,18 @@ if(!window.L){
   return;
 }
 
-  const points = rows
+    const points = rows
     .slice(startIndex,endIndex+1)
-    .map(row => data.stopById.get(row.stop_id))
-    .filter(hasValidCoordinates);
+    .map(row => data.stopById.get(row.stop_id));
 
-  if(!points.length){
-  mapElement.textContent =
-    "Koordinat hentian tidak tersedia.";
-  return;
-}
+  if(
+    !points.length ||
+    points.some(stop => !hasValidCoordinates(stop))
+  ){
+    mapElement.textContent =
+      "Koordinat hentian tidak lengkap. Peta tidak dapat dipaparkan.";
+    return;
+  }
 
   const map = L.map(mapElement);
 
