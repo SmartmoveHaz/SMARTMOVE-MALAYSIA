@@ -2596,22 +2596,26 @@ async function loadFeed(feed){
       : [];
   };
 
-  const [
+    const [
     stops,
     routes,
     trips,
     stopTimes,
     calendar,
     exceptions,
-    frequencies
+    frequencies,
+    fareAttributes,
+    fareRules
   ] = await Promise.all([
     get("stops.txt"),
     get("routes.txt"),
     get("trips.txt"),
     get("stop_times.txt"),
     get("calendar.txt"),
-get("calendar_dates.txt"),
-get("frequencies.txt")
+    get("calendar_dates.txt"),
+    get("frequencies.txt"),
+    get("fare_attributes.txt"),
+    get("fare_rules.txt")
   ]);
 
   if(!stops.length || !trips.length || !stopTimes.length){
