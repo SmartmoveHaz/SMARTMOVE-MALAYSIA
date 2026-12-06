@@ -3859,8 +3859,8 @@ function renderTransferMap(data,trip,startStop,endStop,mapId){
     .slice(startIndex,endIndex+1)
     .map(row => data.stopById.get(row.stop_id));
 
-  if(
-    !points.length ||
+    if(
+    points.length < 2 ||
     points.some(stop => !hasValidCoordinates(stop))
   ){
     mapElement.textContent =
