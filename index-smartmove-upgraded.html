@@ -3877,7 +3877,7 @@ function renderTransferMap(data,trip,startStop,endStop,mapId){
   }
 
   const map = L.map(mapElement);
-
+mapElement._smartmoveMap = map;
   L.tileLayer(
     "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
     { attribution:"&copy; OpenStreetMap" }
