@@ -3749,14 +3749,16 @@ if(!window.L){
   return;
 }
 
-  const points = rows
+    const points = rows
     .slice(startIndex,endIndex+1)
-    .map(row => item.data.stopById.get(row.stop_id))
-    .filter(hasValidCoordinates);
+    .map(row => item.data.stopById.get(row.stop_id));
 
-  if(!points.length){
+  if(
+    !points.length ||
+    points.some(stop => !hasValidCoordinates(stop))
+  ){
     mapElement.textContent =
-      "Koordinat peta tidak tersedia.";
+      "Koordinat hentian tidak lengkap. Peta tidak dapat dipaparkan.";
     return;
   }
 
