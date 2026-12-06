@@ -3855,7 +3855,7 @@ function renderTransferMap(data,trip,startStop,endStop,mapId){
   return;
 }
 
-    const points = rows
+      const points = rows
     .slice(startIndex,endIndex+1)
     .map(row => data.stopById.get(row.stop_id));
 
