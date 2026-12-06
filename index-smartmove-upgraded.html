@@ -3729,7 +3729,10 @@ function renderRouteMap(item,index){
       "Leaflet gagal dimuatkan. Semak sambungan internet dan cuba buka semula peta.";
     return;
   }
-
+  if(mapElement._smartmoveMap){
+    mapElement._smartmoveMap.invalidateSize();
+    return;
+  }
   if (!runMapWhenVisible(
     mapElement,
     () => renderRouteMap(item,index)
