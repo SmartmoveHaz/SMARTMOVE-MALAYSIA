@@ -3717,16 +3717,18 @@ function renderRouteMap(item,index){
     "route-map-" + index
   );
 
-  if(!mapElement) return;
-if (!runMapWhenVisible(
-  mapElement,
-  () => renderRouteMap(item,index)
-)) return;
-if(!window.L){
-  mapElement.textContent =
-    "Leaflet gagal dimuatkan. Semak sambungan internet dan cuba muat semula.";
-  return;
-}
+    if(!mapElement) return;
+
+  if(!window.L){
+    mapElement.textContent =
+      "Leaflet gagal dimuatkan. Semak sambungan internet dan cuba buka semula peta.";
+    return;
+  }
+
+  if (!runMapWhenVisible(
+    mapElement,
+    () => renderRouteMap(item,index)
+  )) return;
 
   const rows = getStopSequence(
     item.data,
