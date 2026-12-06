@@ -3827,16 +3827,18 @@ function renderTransferMap(data,trip,startStop,endStop,mapId){
 
   if(!mapElement) return;
 
-if (!runMapWhenVisible(
-  mapElement,
-  () => renderTransferMap(data,trip,startStop,endStop,mapId)
-)) return;
+  if(!mapElement) return;
 
-if(!window.L){
-  mapElement.textContent =
-    "Peta gagal dimuatkan. Sila cuba lagi.";
-  return;
-}
+  if(!window.L){
+    mapElement.textContent =
+      "Peta gagal dimuatkan. Semak sambungan internet dan cuba buka semula peta.";
+    return;
+  }
+
+  if (!runMapWhenVisible(
+    mapElement,
+    () => renderTransferMap(data,trip,startStop,endStop,mapId)
+  )) return;
 
   const rows = getStopSequence(data,trip.trip_id);
 
