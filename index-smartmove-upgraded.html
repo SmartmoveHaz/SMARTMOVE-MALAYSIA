@@ -3840,7 +3840,10 @@ function renderTransferMap(data,trip,startStop,endStop,mapId){
       "Peta gagal dimuatkan. Semak sambungan internet dan cuba buka semula peta.";
     return;
   }
-
+  if(mapElement._smartmoveMap){
+    mapElement._smartmoveMap.invalidateSize();
+    return;
+  }
   if (!runMapWhenVisible(
     mapElement,
     () => renderTransferMap(data,trip,startStop,endStop,mapId)
