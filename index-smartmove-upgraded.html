@@ -4634,6 +4634,11 @@ const details = document.createElement("p");
 
 $("findNearbyStations").addEventListener("click", () => {
 
+  if ($("mapPage").hidden) {
+    $("navMap").click();
+    return;
+  }
+
   const output = $("nearbyStations");
 
   if (!navigator.geolocation) {
