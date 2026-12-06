@@ -3925,7 +3925,7 @@ function renderSearchResults() {
 
     const button = target.closest(".journey-toggle");
 
-    if (!button) return;
+if (!button || !results.contains(button)) return;
 
     const index = Number(button.dataset.index);
     const details = document.getElementById(
