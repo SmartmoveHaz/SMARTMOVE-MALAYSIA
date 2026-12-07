@@ -3733,13 +3733,13 @@ function runMapWhenVisible(mapElement, renderCallback) {
   return false;
 }
 
-function renderRouteMap(item,index){
+function renderRouteMap(item,index,mapId){
   
 
 
   const mapElement = document.getElementById(
-    "route-map-" + index
-  );
+  mapId || ("route-map-" + index)
+);
 
     if(!mapElement) return;
 
@@ -3754,7 +3754,7 @@ function renderRouteMap(item,index){
   }
   if (!runMapWhenVisible(
     mapElement,
-    () => renderRouteMap(item,index)
+    () => renderRouteMap(item,index,mapId)
   )) return;
 
   const rows = getStopSequence(
@@ -3974,37 +3974,51 @@ function renderSearchResults() {
 
   journeyDetailReturn = index;
 
-  $("journeyDetailContent").innerHTML = details.innerHTML;
+  $("journeyDetailContent").innerHTML =
+  details.innerHTML.replace(
+    /id="route-map-(\d+)"/g,
+    'id="detail-route-map-$1"'
+  ).replace(
+    /id="transfer-map-1-(\d+)"/g,
+    'id="detail-transfer-map-1-$1"'
+  ).replace(
+    /id="transfer-map-2-(\d+)"/g,
+    'id="detail-transfer-map-2-$1"'
+  );
 
-  document.querySelector("main").hidden = true;
-  $("mapPage").hidden = true;
-  $("savedPage").hidden = true;
-  $("profilPanel").hidden = true;
-  $("journeyDetailPage").hidden = false;
+document.querySelector("main").hidden = true;
+$("mapPage").hidden = true;
+$("savedPage").hidden = true;
+$("profilPanel").hidden = true;
+$("journeyDetailPage").hidden = false;
 
-  if (item.type === "direct") {
+if (item.type === "direct") {
 
-    renderRouteMap(item,index);
+  renderRouteMap(
+    item,
+    index,
+    "detail-route-map-" + index
+  );
 
-  } else if (item.type === "transfer") {
+} else if (item.type === "transfer") {
 
-    renderTransferMap(
-      item.data,
-      item.t1,
-      item.boarding,
-      item.mid,
-      "transfer-map-1-" + index
-    );
+  renderTransferMap(
+    item.data,
+    item.t1,
+    item.boarding,
+    item.mid,
+    "detail-transfer-map-1-" + index
+  );
 
-    renderTransferMap(
-      item.data2,
-      item.t2,
-      item.transfer,
-      item.finalStop,
-      "transfer-map-2-" + index
-    );
+  renderTransferMap(
+    item.data2,
+    item.t2,
+    item.transfer,
+    item.finalStop,
+    "detail-transfer-map-2-" + index
+  );
 
-  }
+}
 
   window.scrollTo({
     top: 0,
