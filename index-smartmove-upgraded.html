@@ -2216,7 +2216,7 @@ let datasets = [];
 let loadingPromise = null;
 let lastSearchResults = null;
 let transferStopsByName = new Map();
-
+let journeyDetailReturn = null;
 const $ = id => document.getElementById(id);
 function safeStorageGet(key, fallback) {
   try {
