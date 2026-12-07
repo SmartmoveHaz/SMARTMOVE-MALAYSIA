@@ -3974,17 +3974,44 @@ function renderSearchResults() {
 
   journeyDetailReturn = index;
 
-  $("journeyDetailContent").innerHTML =
-  details.innerHTML.replace(
-    /id="route-map-(\d+)"/g,
-    'id="detail-route-map-$1"'
-  ).replace(
-    /id="transfer-map-1-(\d+)"/g,
-    'id="detail-transfer-map-1-$1"'
-  ).replace(
-    /id="transfer-map-2-(\d+)"/g,
-    'id="detail-transfer-map-2-$1"'
-  );
+  const departureTime = item.type === "direct"
+  ? item.a.departure_time || item.a.arrival_time || "-"
+  : item.boarding.departure_time || item.boarding.arrival_time || "-";
+
+const arrivalTime = item.type === "direct"
+  ? item.b.arrival_time || item.b.departure_time || "-"
+  : item.finalStop.arrival_time || item.finalStop.departure_time || "-";
+
+const duration = getJourneyDuration(item);
+
+$("journeyDetailContent").innerHTML = `
+  <div class="journey-summary">
+    <div class="journey-time-row">
+      <div class="journey-time-item">
+        <span>Berlepas</span>
+        <strong>${esc(departureTime)}</strong>
+      </div>
+      <div class="journey-time-line">→</div>
+      <div class="journey-time-item">
+        <span>Tiba</span>
+        <strong>${esc(arrivalTime)}</strong>
+      </div>
+    </div>
+    <div class="journey-summary-meta">
+      <span>${duration} minit</span>
+      <span>${item.type === "direct" ? "Laluan terus" : "1 pertukaran"}</span>
+    </div>
+  </div>
+` + details.innerHTML.replace(
+  /id="route-map-(\d+)"/g,
+  'id="detail-route-map-$1"'
+).replace(
+  /id="transfer-map-1-(\d+)"/g,
+  'id="detail-transfer-map-1-$1"'
+).replace(
+  /id="transfer-map-2-(\d+)"/g,
+  'id="detail-transfer-map-2-$1"'
+);
 
 document.querySelector("main").hidden = true;
 $("mapPage").hidden = true;
