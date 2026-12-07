@@ -3955,63 +3955,74 @@ function renderSearchResults() {
 
   results.onclick = function(event) {
 
-    const target = event.target instanceof Element
-      ? event.target
-      : event.target.parentElement;
+  const target = event.target instanceof Element
+    ? event.target
+    : event.target.parentElement;
 
-    const button = target.closest(".journey-toggle");
+  const button = target.closest(".journey-toggle");
 
-if (!button || !results.contains(button)) return;
+  if (!button || !results.contains(button)) return;
 
-    const index = Number(button.dataset.index);
-    const details = document.getElementById(
-      "journey-details-" + index
+  const index = Number(button.dataset.index);
+  const details = document.getElementById(
+    "journey-details-" + index
+  );
+
+  const item = lastSearchResults[index];
+
+  if (!details || !item) return;
+
+  journeyDetailReturn = index;
+
+  $("journeyDetailContent").innerHTML = details.innerHTML;
+
+  document.querySelector("main").hidden = true;
+  $("mapPage").hidden = true;
+  $("savedPage").hidden = true;
+  $("profilPanel").hidden = true;
+  $("journeyDetailPage").hidden = false;
+
+  if (item.type === "direct") {
+
+    renderRouteMap(item,index);
+
+  } else if (item.type === "transfer") {
+
+    renderTransferMap(
+      item.data,
+      item.t1,
+      item.boarding,
+      item.mid,
+      "transfer-map-1-" + index
     );
 
-    const item = lastSearchResults[index];
-
-    if (!details || !item) return;
-
-    const opening = details.hidden;
-
-    details.hidden = !opening;
-
-    button.setAttribute(
-      "aria-expanded",
-      String(opening)
+    renderTransferMap(
+      item.data2,
+      item.t2,
+      item.transfer,
+      item.finalStop,
+      "transfer-map-2-" + index
     );
 
-    button.textContent = opening
-      ? "Tutup butiran perjalanan"
-      : "📋 Jadual & Butiran";
+  }
 
-    if (!opening) return;
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+};
 
-    if (item.type === "direct") {
+$("backToJourneyResults").onclick = function() {
 
-      renderRouteMap(item,index);
+  $("journeyDetailPage").hidden = true;
+  document.querySelector("main").hidden = false;
 
-    } else if (item.type === "transfer") {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 
-      renderTransferMap(
-        item.data,
-        item.t1,
-        item.boarding,
-        item.mid,
-        "transfer-map-1-" + index
-      );
-
-      renderTransferMap(
-        item.data2,
-        item.t2,
-        item.transfer,
-        item.finalStop,
-        "transfer-map-2-" + index
-      );
-
-    }
-  };
-}
+};
 
 
 
