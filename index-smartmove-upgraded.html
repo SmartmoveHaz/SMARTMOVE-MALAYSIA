@@ -3962,6 +3962,88 @@ mapElement._smartmoveMap = map;
 }
 
 
+function renderSchedulePage() {
+  const container = $("scheduleContent");
+
+  if (!lastSearchResults.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>Belum ada perjalanan</h3>
+        <p>Buat carian perjalanan untuk melihat jadual di sini.</p>
+        <button type="button" id="scheduleGoSearch">
+          🔎 Mula Carian
+        </button>
+      </div>
+    `;
+
+    $("scheduleGoSearch").onclick = function() {
+      $("navSearch").click();
+    };
+
+    return;
+  }
+
+  container.innerHTML = `
+    <p class="small">
+      ${lastSearchResults.length} pilihan perjalanan daripada carian terkini.
+    </p>
+    ${lastSearchResults.map((item, index) => {
+      const departure = item.type === "direct"
+        ? item.a.departure_time || item.a.arrival_time || "-"
+        : item.boarding.departure_time || item.boarding.arrival_time || "-";
+
+      const arrival = item.type === "direct"
+        ? item.b.arrival_time || item.b.departure_time || "-"
+        : item.finalStop.arrival_time || item.finalStop.departure_time || "-";
+
+      return `
+        <article class="result">
+          <div class="result-title">
+            ${item.type === "direct" ? "Laluan terus" : "1 pertukaran"}
+          </div>
+          <div class="journey-time-row">
+            <div class="journey-time-item">
+              <span>Berlepas</span>
+              <strong>${esc(departure)}</strong>
+            </div>
+            <div class="journey-time-line">→</div>
+            <div class="journey-time-item">
+              <span>Tiba</span>
+              <strong>${esc(arrival)}</strong>
+            </div>
+          </div>
+          <p>${getJourneyDuration(item)} minit perjalanan</p>
+          <button type="button"
+            class="schedule-open-result"
+            data-index="${index}">
+            📋 Lihat Jadual & Butiran
+          </button>
+        </article>
+      `;
+    }).join("")}
+  `;
+
+  container.onclick = function(event) {
+    const target = event.target instanceof Element
+      ? event.target
+      : event.target.parentElement;
+
+    const button = target.closest(".schedule-open-result");
+
+    if (!button || !container.contains(button)) return;
+
+    const index = Number(button.dataset.index);
+
+    $("navSearch").click();
+
+    const resultButton = document.querySelector(
+      '#results .journey-toggle[data-index="' + index + '"]'
+    );
+
+    if (resultButton) resultButton.click();
+  };
+}
+
 function renderSearchResults() {
   const results = $("results");
 
