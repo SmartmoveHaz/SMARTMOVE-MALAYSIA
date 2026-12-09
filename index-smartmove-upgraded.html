@@ -5193,17 +5193,20 @@ $("profilPanel").hidden = true;
 
 }
 
-      else if (button.id === "navSchedule") {
-        $("mapPage").hidden = true;
-        $("savedPage").hidden = true;
-        $("profilPanel").hidden = true;
-        document.querySelector("main").hidden = false;
+      
+else if (button.id === "navSchedule") {
+  document.querySelector("main").hidden = true;
+  $("mapPage").hidden = true;
+  $("savedPage").hidden = true;
+  $("profilPanel").hidden = true;
+  $("schedulePage").hidden = false;
 
-        document.getElementById("date").scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-      }
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
 
       else if (button.id === "navSaved") {
         document.querySelector("main").hidden = true;
