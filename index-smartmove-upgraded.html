@@ -4157,7 +4157,10 @@ if (item.type === "direct") {
 $("backToJourneyResults").onclick = function() {
 
   $("journeyDetailPage").hidden = true;
-  document.querySelector("main").hidden = false;
+  document.querySelector("main").hidden = true;
+  $("schedulePage").hidden = false;
+
+  renderSchedulePage();
 
   window.scrollTo({
     top: 0,
