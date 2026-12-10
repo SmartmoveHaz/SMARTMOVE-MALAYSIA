@@ -4171,6 +4171,90 @@ $("backToJourneyResults").onclick = function() {
 
 
 
+function buildJourneyTimeline(item) {
+
+  const startTime = item.type === "direct"
+    ? item.a.departure_time || "-"
+    : item.boarding.departure_time || "-";
+
+  const endTime = item.type === "direct"
+    ? item.b.arrival_time || "-"
+    : item.finalStop.arrival_time || "-";
+
+  let stops = [];
+
+  if (item.type === "direct") {
+
+    const names = item.stationList || [];
+
+    stops = names.map((name, index) => ({
+      name,
+      time: index === 0
+        ? "Berlepas: " + startTime
+        : index === names.length - 1
+          ? "Tiba: " + endTime
+          : "Hentian perantaraan"
+    }));
+
+  } else {
+
+    const first = item.firstStops || [];
+    const second = item.secondStops || [];
+
+    if (first.length) {
+      stops.push({
+        name: first[0],
+        time: "Berlepas: " + startTime
+      });
+    }
+
+    first.slice(1, -1).forEach(name => {
+      stops.push({
+        name,
+        time: "Hentian perantaraan"
+      });
+    });
+
+    stops.push({
+      name: first[first.length - 1] ||
+            second[0] ||
+            "Lokasi pertukaran",
+      time: "Pertukaran: " +
+        (item.mid.arrival_time || "-") +
+        " → " +
+        (item.transfer.departure_time || "-")
+    });
+
+    second.slice(1, -1).forEach(name => {
+      stops.push({
+        name,
+        time: "Hentian perantaraan"
+      });
+    });
+
+    if (second.length) {
+      stops.push({
+        name: second[second.length - 1],
+        time: "Tiba: " + endTime
+      });
+    }
+  }
+
+  return `
+    <div class="journey-timeline">
+      <h3>Garis Masa Perjalanan</h3>
+      <ol class="stops">
+        ${stops.map(stop => `
+          <li>
+            <strong>${esc(stop.name)}</strong>
+            <div class="small">${esc(stop.time)}</div>
+          </li>
+        `).join("")}
+      </ol>
+    </div>
+  `;
+}
+
 function getJourneyDuration(item){
 
   const startTime = item.type === "direct"
